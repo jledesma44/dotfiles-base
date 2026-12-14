@@ -13,7 +13,7 @@ echo -e "                ${YELLOW}!!  INSTALLING BASE PACKAGES !!${NC}          
 echo -e "######################################################################################"
 
 # Install base packages from the per-distro list matching this machine's package manager.
-list_dir=~/.dotfiles/shared/2.Package-lists
+list_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/2.Package-lists"
 
 to_install=()
 unavailable=()

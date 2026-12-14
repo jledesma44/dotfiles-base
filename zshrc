@@ -167,7 +167,7 @@ alias gu="git pull"
 
 #Alias for brew bundle (Homebrew) MacOs=================================
 
-alias bbd="brew bundle dump --force --file=/Users/jaimeledesma/.dotfiles/macos/2.Packages-Apps/Brewfile"
+alias bbd="brew bundle dump --force --file=$HOME/.dotfiles/macos/2.Packages-Apps/Brewfile"
 
 #Alias for adding new packages to pacman and yay lists ( Arch linux )======
 
@@ -177,31 +177,29 @@ alias bbd="brew bundle dump --force --file=/Users/jaimeledesma/.dotfiles/macos/2
 # function for adding new packages to pkglist_pacman.txt
 pd() {
 
-  #get local host
-  local host_name=${host}
+  local list_dir=~/.dotfiles/archlinux/${HOST}/2.Package-lists
 
   # Create the directory of it doesn't exist
-  mkdir -p "/home/$USER/.dotfiles/$host_name/2.Package-lists/pkglist_pacman.txt"
+  mkdir -p "$list_dir"
 
   # Append the package name to pkglist_pacman.txt
-  pacman -Qqen >~/.dotfiles/$host_name/2.Package-lists/pkglist_pacman.txt
+  pacman -Qqen >"$list_dir/pkglist_pacman.txt"
 }
 
 # function for adding new packages to pkglist_yay.txt
 yd() {
 
-  #get local host
-  local host_name=${host}
+  local list_dir=~/.dotfiles/archlinux/${HOST}/2.Package-lists
 
   # Create the directory of it doesn't exist
-  mkdir -p "/home/$USER/.dotfiles/$host_name/2.Package-lists/pkglist_yay.txt"
+  mkdir -p "$list_dir"
 
-  # Append the package name to pkglist_pacman.txt
-  pacman -Qqen >~/.dotfiles/$host_name/2.Package-lists/pkglist_yay.txt
+  # Append the package name to pkglist_yay.txt
+  pacman -Qqem >"$list_dir/pkglist_yay.txt"
 }
 
 #Alias for updating packages
-alias pacupdate="~/.dotfiles/1.Scripts/packages_install_update.zsh"
+alias pacupdate="~/.dotfiles/archlinux/${HOST}/1.Scripts/packages_install_update.zsh"
 
 #Alias for Macos Updates and verions=======================
 
