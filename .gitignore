@@ -1,0 +1,8 @@
+.DS_Store
+.claude/settings.local.json
+
+#kitty settings
+kitty/kitty.conf
+
+# matugen-generated color files
+kitty/colors/matugen.conf

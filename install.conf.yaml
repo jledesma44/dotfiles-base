@@ -1,0 +1,41 @@
+- defaults:
+    link:
+      relink: true
+      create: true
+
+- clean: ["~", "~/.config"]
+
+- create:
+    - ~/Development
+    - ~/Pictures
+    - ~/.config
+
+- link:
+    ~/Pictures/wallpaper: wallpaper
+    ~/.local/bin: bin
+    ~/.config/bat: bat
+    ~/.config/kitty: kitty
+    ~/.config/nvim: nvim
+    ~/.gitconfig: gitconfig
+    ~/.tmux.conf: tmux.conf
+    ~/.bashrc: bashrc
+    ~/.zshenv: zshenv
+    ~/.zshrc: zshrc
+
+- shell:
+    - command: 1.Scripts/base_pkg_install.zsh
+      stdout: true
+      stderr: true
+    - command: 1.Scripts/setup_ohmyzsh.zsh
+      stdout: true
+      stderr: true
+    - command: 1.Scripts/setup_tpm.zsh
+      stdout: true
+      stderr: true
+    - command: 1.Scripts/install_neovim_latest.zsh
+      stdout: true
+      stderr: true
+    - command: 1.Scripts/setup-github-ssh-keys.zsh
+      stdout: true
+      stdin: true
+      stderr: true
