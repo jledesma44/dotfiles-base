@@ -35,7 +35,11 @@ if command -v apt-get >/dev/null 2>&1; then
 elif command -v pacman >/dev/null 2>&1; then
     pkg_list="$list_dir/basepkg_arch.txt"
     install_cmd=(sudo pacman -S --noconfirm --needed)
-    sudo pacman -Syu --noconfirm
+    if command -v omarchy-update >/dev/null 2>&1; then
+        echo -e "${YELLOW}Omarchy detected, skipping full system update (use omarchy-update)${NC}"
+    else
+        sudo pacman -Syu --noconfirm
+    fi
     while read -r pkg; do
         case "$pkg" in ""|\#*) continue ;; esac
         if pacman -Qq "$pkg" >/dev/null 2>&1; then
